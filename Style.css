@@ -1,0 +1,195 @@
+ body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #000000, #1a1a1a);
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    .computadoras {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .computadora {
+      position: absolute;
+      top: -50px;
+      width: 40px;
+      height: 40px;
+      background-image: url('https://i.ibb.co/m8H0SxM/laptop.png');
+      background-size: cover;
+      opacity: 0.9;
+      animation: caer 10s linear infinite;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    header {
+      background: linear-gradient(135deg, #5d6068, #333);
+      text-align: center;
+      padding: 40px 20px;
+      z-index: 1;
+      position: relative;
+      box-shadow: 0 0 20px #000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+      color: #ffeb3b;
+    }
+
+    section {
+      padding: 60px 20px;
+      margin: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      width: 85%;
+      margin: auto;
+      max-width: 1200px;
+    }
+
+    .profile-img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #ff4081;
+      transition: transform 0.5s;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    h2 {
+      color: #ffeb3b;
+      font-size: 2.5em;
+      text-align: center;
+    }
+
+    p {
+      color: #ddd;
+      font-size: 1.2em;
+      line-height: 1.6;
+    }
+
+    .skills, .projects, .contact {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .skill, .project, .contact-info {
+      width: 30%;
+      margin: 15px;
+      text-align: center;
+      padding: 25px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.08);
+      transition: transform 0.4s;
+    }
+
+    .skill:hover, .project:hover, .contact-info:hover {
+      transform: translateY(-8px);
+    }
+
+    .skill h3, .project h3, .contact-info h3 {
+      color: #4CAF50;
+    }
+
+    .social-links a {
+      margin: 0 10px;
+      font-size: 1.5em;
+      text-decoration: none;
+      color: #ffeb3b;
+    }
+
+    .social-links a:hover {
+      color: #ff4081;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background-color: #222;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin-top: 15px;
+      background: linear-gradient(45deg, #ff4081, #ffeb3b);
+      color: #000;
+      border: none;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.4s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(45deg, #4CAF50, #ffeb3b);
+      transform: scale(1.05);
+      color: #000;
+    }
+
+    @media (max-width: 768px) {
+      .skill, .project, .contact-info {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+    }
+
+    /* Carrusel Circular 3D */
+    .carrusel-circular {
+      position: relative;
+      width: 320px;
+      height: 320px;
+      margin: 40px auto;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      animation: rotar 20s linear infinite;
+    }
+
+    .carrusel-circular .imagen {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      left: 100px;
+      top: 100px;
+      transform: rotateY(calc(var(--i) * 90deg)) translateZ(180px);
+    }
+
+    .carrusel-circular .imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ff4081;
+      border: 3px solid #ffeb3b;
+    }
+
+    @keyframes rotar {
+      from { transform: rotateY(0deg); }
+      to { transform: rotateY(360deg); }
+    }
